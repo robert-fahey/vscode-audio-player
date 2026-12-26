@@ -1,0 +1,91 @@
+{
+  "name": "audio-player",
+  "displayName": "Audio Player (FLAC / WAV / MP3)",
+  "description": "Play FLAC, WAV and MP3 files inside VS Code with a waveform, seeking, looping and file info.",
+  "version": "0.1.0",
+  "publisher": "robert-fahey",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/robert-fahey/vscode-audio-player.git"
+  },
+  "homepage": "https://github.com/robert-fahey/vscode-audio-player#readme",
+  "bugs": {
+    "url": "https://github.com/robert-fahey/vscode-audio-player/issues"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "audio",
+    "flac",
+    "wav",
+    "mp3",
+    "player",
+    "waveform"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "audioPlayer.player",
+        "displayName": "Audio Player",
+        "priority": "default",
+        "selector": [
+          {
+            "filenamePattern": "*.{flac,FLAC,wav,WAV,wave,mp3,MP3}"
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "audioPlayer.open",
+        "title": "Open in Audio Player",
+        "category": "Audio Player"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "audioPlayer.open",
+          "when": "resourceExtname =~ /^\\.(flac|wav|wave|mp3)$/i",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "audioPlayer.open",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Audio Player",
+      "properties": {
+        "audioPlayer.volume": {
+          "type": "number",
+          "default": 0.8,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Starting volume (0 to 1)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "fixtures": "sh test/make-fixtures.sh",
+    "test": "node test/run.js",
+    "package": "npx -y @vscode/vsce@3 package"
+  }
+}
